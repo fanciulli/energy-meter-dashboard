@@ -13,7 +13,7 @@ const FIELD_APOWER: string = "apower"
 const emRegex: RegExp = /^(em|pm)\d:\d$/
 
 module.exports = function (socket, request): void {
-    socket.on('message', (message: string) => {
+    socket.on('message', async (message: string) => {
         const messageJson = JSON.parse(message)
         //request.log.info(messageJson)
 
@@ -37,7 +37,7 @@ module.exports = function (socket, request): void {
                             }
 
                             const store_key = `${source}_${key}`
-                            inMemoryStore.store(store_key, currentPower)
+                            await inMemoryStore.store(store_key, currentPower)
                             request.log.info(`Current Power for ${store_key}: ${currentPower}W`)
                         }
                     }
